@@ -180,6 +180,9 @@
   .contact .cta-row .btn { border-color: #FFFFFF; color: #FFFFFF; }
   .contact .cta-row .btn.primary { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 
+  .email-btn { cursor: pointer; font-family: "Poppins", sans-serif; user-select: text; }
+  .email-btn .email-hint { font-size: 12px; opacity: .7; border-left: 1px solid rgba(20,43,51,.25); padding-left: 10px; }
+  .email-btn.copied .email-hint { opacity: 1; }
   .icon-btn { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; transition: background .15s ease, color .15s ease; }
   .icon-btn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 
@@ -466,7 +469,7 @@
     <p data-l="pt">Gosto de conversar com quem está levando IA para dentro da operação de pessoas, seja para uma posição, um projeto ou só para trocar ideia.</p>
     <p data-l="en">I enjoy talking with people who are bringing AI into how companies manage and develop their teams, whether it's about a role, a project or just exchanging ideas.</p>
     <div class="cta-row">
-      <a class="btn primary" href="mailto:pamefcruger@gmail.com"><span data-l="pt">Enviar email</span><span data-l="en">Email me</span></a>
+      <button type="button" class="btn primary email-btn" data-email="pamefcruger@gmail.com" aria-label="Copiar email / Copy email"><span class="email-text">pamefcruger@gmail.com</span><span class="email-hint"><span data-l="pt">copiar</span><span data-l="en">copy</span></span></button>
       <a class="btn" href="https://www.linkedin.com/in/pamlisboa/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/pamelacruger" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="icon-btn" href="https://substack.com/@pamlisboa" target="_blank" rel="noopener" aria-label="Substack" title="Substack">
@@ -501,6 +504,22 @@
     }
     setLang(initial);
     buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+    var eb = document.querySelector('.email-btn');
+    if (eb) {
+      var hint = eb.querySelector('.email-hint');
+      var original = hint.innerHTML;
+      eb.addEventListener('click', function () {
+        var email = eb.dataset.email;
+        var done = function () {
+          eb.classList.add('copied');
+          hint.innerHTML = '<span data-l="pt">copiado ✓</span><span data-l="en">copied ✓</span>';
+          setTimeout(function () { eb.classList.remove('copied'); hint.innerHTML = original; }, 2000);
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(email).then(done, function () {}); }
+        } catch (e) {}
+      });
+    }
   })();
 </script>
 </body>
